@@ -1,0 +1,120 @@
+﻿Program:
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class TaskManager {
+    private static ArrayList<String> tasks = new ArrayList<>();
+    private static Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        int choice;
+        do {
+            System.out.println("\n=== Task Manager ===");
+            System.out.println("1. Create Task");
+            System.out.println("2. Read Tasks");
+            System.out.println("3. Update Task");
+            System.out.println("4. Delete Task");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
+            scanner.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    createTask();
+                    break;
+                case 2:
+                    readTasks();
+                    break;
+                case 3:
+                    updateTask();
+                    break;
+                case 4:
+                    deleteTask();
+                    break;
+                case 5:
+                    System.out.println("Exiting... Goodbye!");
+                    break;
+                default:
+                    System.out.println("Invalid choice! Please try again.");
+            }
+        } while (choice != 5);
+    }
+
+    // CREATE
+    private static void createTask() {
+        System.out.print("Enter new task: ");
+        String task = scanner.nextLine();
+        tasks.add(task);
+        System.out.println(" Task added successfully!");
+    }
+
+    // READ
+    private static void readTasks() {
+        System.out.println("\n--- Task List ---");
+        if (tasks.isEmpty()) {
+            System.out.println("No tasks available.");
+        } else {
+            for (int i = 0; i < tasks.size(); i++) {
+                System.out.println((i + 1) + ". " + tasks.get(i));
+            }
+        }
+    }
+
+    // UPDATE
+    private static void updateTask() {
+        readTasks();
+        if (tasks.isEmpty()) return;
+
+        System.out.print("Enter task number to update: ");
+        int index = scanner.nextInt();
+        scanner.nextLine(); // consume newline
+
+        if (index > 0 && index <= tasks.size()) {
+            System.out.print("Enter updated task: ");
+            String updatedTask = scanner.nextLine();
+            tasks.set(index - 1, updatedTask);
+            System.out.println(" Task updated successfully!");
+        } else {
+            System.out.println(" Invalid task number.");
+        }
+    }
+
+    // DELETE
+    private static void deleteTask() {
+        readTasks();
+        if (tasks.isEmpty()) return;
+
+        System.out.print("Enter task number to delete: ");
+        int index = scanner.nextInt();
+        scanner.nextLine(); // consume newline
+
+        if (index > 0 && index <= tasks.size()) {
+            tasks.remove(index - 1);
+            System.out.println(" Task deleted successfully!");
+        } else {
+            System.out.println(" Invalid task number.");
+        }
+    }
+}
+Output:
+=== Task Manager ===
+1. Create Task
+2. Read Tasks
+3. Update Task
+4. Delete Task
+5. Exit
+Enter your choice: 1
+Enter new task: buy a laptop
+? Task added successfully!
+
+=== Task Manager ===
+1. Create Task
+2. Read Tasks
+3. Update Task
+4. Delete Task
+5. Exit
+Enter your choice: 2
+
+--- Task List ---
+1. buy a laptop
